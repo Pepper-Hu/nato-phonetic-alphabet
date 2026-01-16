@@ -46,5 +46,8 @@ nato_dic = {row.letter: row.code for index, row in nato_df.iterrows()}
 
 # string is iterable, do not need to convert it into a list
 user_word = input("Enter a word: ").upper()
-user_nato = [code for letter, code in nato_dic.items() if letter in user_word]
-print(user_nato)
+# user_nato = [code for letter, code in nato_dic.items() if letter in user_word]
+# print(user_nato)
+
+nato_output = [nato_dic[letter] for letter in user_word]
+print(nato_output)
