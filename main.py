@@ -31,7 +31,8 @@ nato_dic = {row.letter: row.code for index, row in nato_df.iterrows()}
 # print(nato_dic["A"])
 
 #TODO 2. Create a list of the phonetic code words from a word that the user inputs.
-user_letters_list = list(input("Enter a word: ").upper())
+
+# user_letters_list = list(input("Enter a word: ").upper())
 # print(user_letters_list)
 
 # user_nato_dic = {letter:code for letter, code in nato_dic.items() if letter in user_letters_list}
@@ -40,5 +41,10 @@ user_letters_list = list(input("Enter a word: ").upper())
 # user_nato_list = [code for letter, code in user_nato_dic.items()]
 # print(user_nato_list)
 
-final_nato_list = [code for letter, code in nato_dic.items() if letter in user_letters_list]
-print(final_nato_list)
+# final_nato_list = [code for letter, code in nato_dic.items() if letter in user_letters_list]
+# print(final_nato_list)
+
+# string is iterable, do not need to convert it into a list
+user_word = input("Enter a word: ").upper()
+user_nato = [code for letter, code in nato_dic.items() if letter in user_word]
+print(user_nato)
