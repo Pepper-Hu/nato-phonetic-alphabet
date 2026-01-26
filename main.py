@@ -24,30 +24,20 @@ for (index, row) in student_data_frame.iterrows():
 # {"A": "Alfa", "B": "Bravo"}
 
 nato_df = pd.read_csv("nato_phonetic_alphabet.csv")
-# print(nato_df)
 
-nato_dic = {row.letter: row.code for index, row in nato_df.iterrows()}
-# print(nato_dic)
-# print(nato_dic["A"])
+nato_dic = {row.letter: row.code for i, row in nato_df.iterrows()}
 
 #TODO 2. Create a list of the phonetic code words from a word that the user inputs.
+is_on = True
 
-# user_letters_list = list(input("Enter a word: ").upper())
-# print(user_letters_list)
+while is_on:
+    user_word = input("Enter a word: ").upper()
+    try:
+        nato_output = [nato_dic[letter] for letter in user_word]
+        print(nato_output)
+        is_on = False
+    except KeyError:
+        print("Sorry, only letters in the alphabet please.")
 
-# user_nato_dic = {letter:code for letter, code in nato_dic.items() if letter in user_letters_list}
-# print(user_nato_dic)
-#
-# user_nato_list = [code for letter, code in user_nato_dic.items()]
-# print(user_nato_list)
 
-# final_nato_list = [code for letter, code in nato_dic.items() if letter in user_letters_list]
-# print(final_nato_list)
 
-# string is iterable, do not need to convert it into a list
-user_word = input("Enter a word: ").upper()
-# user_nato = [code for letter, code in nato_dic.items() if letter in user_word]
-# print(user_nato)
-
-nato_output = [nato_dic[letter] for letter in user_word]
-print(nato_output)
