@@ -28,16 +28,28 @@ nato_df = pd.read_csv("nato_phonetic_alphabet.csv")
 nato_dic = {row.letter: row.code for i, row in nato_df.iterrows()}
 
 #TODO 2. Create a list of the phonetic code words from a word that the user inputs.
-is_on = True
 
+# is_on = True
+#
+# while is_on:
+#     user_word = input("Enter a word: ").upper()
+#     try:
+#         nato_output = [nato_dic[letter] for letter in user_word]
+#         print(nato_output)
+#         is_on = False
+#     except KeyError:
+#         print("Sorry, only letters in the alphabet please.")
+
+is_on = True
 while is_on:
     user_word = input("Enter a word: ").upper()
-    try:
-        nato_output = [nato_dic[letter] for letter in user_word]
+    nato_output = [nato_dic[letter] for letter in user_word if letter in nato_dic.keys()]
+    if len(nato_output) > 0:
+        if len(nato_output) < len(user_word):
+            print("Non alphabetic characters skipped")
         print(nato_output)
         is_on = False
-    except KeyError:
+
+    if len(nato_output) == 0:
         print("Sorry, only letters in the alphabet please.")
-
-
 
